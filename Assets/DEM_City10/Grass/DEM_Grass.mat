@@ -1,0 +1,85 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: DEM_Grass
+  m_Shader: {fileID: 4800000, guid: e963c313b0078ab4997a00adcbd3bfdb, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 1
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _GroundTex:
+        m_Texture: {fileID: 2800000, guid: 1bbb6f363f884124aaa1cad8329f78cf, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _BladeVariation: 0.12
+    - _ColorNoiseScale: 60
+    - _FadeEnd: 98
+    - _FadeStart: 50.256413
+    - _FlowerColorScale: 30
+    - _FlowerFadeEnd: 45
+    - _FlowerFadeStart: 25
+    - _FlowerFarBoost: 1.5
+    - _FlowerMinPixels: 1.5
+    - _FlutterSpeed: 3.5
+    - _FlutterStrength: 0.02
+    - _GradientPower: 1.2
+    - _GroundContrast: 4
+    - _GroundContrastNear: 4
+    - _GroundDarkContrastMax: 1.3
+    - _GroundDryCoverage: 0.35
+    - _GroundDrySlope: 0.5
+    - _GroundFarEnd: 120
+    - _GroundFarScale: 45
+    - _GroundFarStart: 30
+    - _GroundMacroScale: 240
+    - _GroundMacroStrength: 0.12
+    - _GroundSaturation: 0.5
+    - _GroundScale: 10
+    - _GustBrighten: 0.15
+    - _HighEnd: 40
+    - _HighFadeScale: 0.4
+    - _HighStart: 5
+    - _LitFalloff: 0.25
+    - _NormalUp: 0.85
+    - _RootShade: 0.85
+    - _ShadeFeather: 0.35
+    - _ShadeStep: 0
+    - _ShrinkSpan: 6
+    - _TipLight: 1
+    - _UseGround: 1
+    - _WindScale: 14
+    - _WindSpeed: 0.35
+    - _WindStrength: 0.12
+    m_Colors:
+    - _FlowerCenter: {r: 0.9, g: 0.62, b: 0.15, a: 1}
+    - _FlowerColor: {r: 0.82, g: 0.82, b: 0.78, a: 1}
+    - _FlowerColor2: {r: 0.88, g: 0.78, b: 0.42, a: 1}
+    - _GroundTint: {r: 0.528, g: 0.699, b: 1.108, a: 1}
+    - _GroundTint2: {r: 0.887, g: 0.719, b: 0.99799997, a: 1}
+    - _RootColor: {r: 0.23099968, g: 0.2549997, b: 0.2159997, a: 1}
+    - _RootColor2: {r: 0.23099965, g: 0.25499967, b: 0.21599966, a: 1}
+    - _ShadeColor: {r: 0.62, g: 0.65999997, b: 0.78, a: 1}
+    - _TipColor: {r: 0.3599997, g: 0.5, b: 0.2199997, a: 1}
+    - _TipColor2: {r: 0.5, g: 0.5399999, b: 0.2799997, a: 1}
+    - _TipTint: {r: 1, g: 1, b: 1, a: 1}
+    - _WindDir: {r: 1, g: 0, b: 0.35, a: 0}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1

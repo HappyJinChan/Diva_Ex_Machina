@@ -1,0 +1,166 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: DEM_Terrain_Grass
+  m_Shader: {fileID: 4800000, guid: d023b6bcf72c35a408109db7bcfbcc47, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _Control:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _GrassNormal:
+        m_Texture: {fileID: 2800000, guid: fcc0f7f30aa29f44e831dfb556f69df4, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _GrassTex:
+        m_Texture: {fileID: 2800000, guid: 1bbb6f363f884124aaa1cad8329f78cf, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Ground2Detail:
+        m_Texture: {fileID: 2800000, guid: bc3f00e44179565438750319b0049a9e, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Ground2Normal:
+        m_Texture: {fileID: 2800000, guid: 824ffd51e3821a84aa54d0722fa4b4bf, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _GroundDetail:
+        m_Texture: {fileID: 2800000, guid: de1d4d9337b622c49baea4b74a181f10, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _GroundNormal:
+        m_Texture: {fileID: 2800000, guid: bcbcc203933e25748a4d76f84150d9f5, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MainTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Normal1:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _RockDetail:
+        m_Texture: {fileID: 2800000, guid: 9101c7fdfc036734fab042f5d59cdf95, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _RockNormal:
+        m_Texture: {fileID: 2800000, guid: b2d02e6366c6b2d4b836ca72aeed9e13, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Splat0:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Splat1:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Splat2:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Splat3:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _TerrainHolesTexture:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _DetailFadeEnd: 700
+    - _DetailFadeStart: 150
+    - _GrassAmount: 1
+    - _GrassBare: 0.8
+    - _GrassColorNoiseScale: 60
+    - _GrassContrast: 4
+    - _GrassContrastNear: 4
+    - _GrassDarkContrastMax: 1.3
+    - _GrassDetailStrength: 0.5
+    - _GrassDryCoverage: 0.35
+    - _GrassDrySlope: 0.5
+    - _GrassFadeEnd: 78
+    - _GrassFadeStart: 40
+    - _GrassFarEnd: 120
+    - _GrassFarScale: 45
+    - _GrassFarStart: 30
+    - _GrassNormalStrength: 1
+    - _GrassPatchCoverage: 0.7
+    - _GrassPatchScale: 28
+    - _GrassPatchSoftness: 0.12
+    - _GrassSaturation: 0.5
+    - _GrassScale: 10
+    - _GrassSlopeEnd: 34
+    - _GrassSlopeStart: 22
+    - _GrassTexStrength: 0.8
+    - _Ground2DetailStrength: 0.6
+    - _Ground2NormalStrength: 0.6
+    - _Ground2Scale: 1
+    - _GroundDetailStrength: 0.6
+    - _GroundNormalStrength: 0.6
+    - _GroundScale: 4
+    - _HexCells: 1
+    - _HexRotation: 1
+    - _L1Contrast: 1
+    - _L1ContrastNear: 1
+    - _L1EdgeNoise: 0.6
+    - _L1EdgeScale: 14
+    - _L1EdgeSoft: 0.25
+    - _L1MacroScale: 20
+    - _L1MacroStrength: 0.25
+    - _L1NormalStrength: 1
+    - _L1Real: 1
+    - _L1Saturation: 1
+    - _L1Scale: 3
+    - _L1TintScale: 90
+    - _LitFalloff: 0.8
+    - _NoiseScale: 240
+    - _NoiseStrength: 0.12
+    - _PatchAmount: 0.35
+    - _PatchScale: 40
+    - _PatchSharp: 4
+    - _ReliefExaggeration: 2
+    - _ReliefFadeSlope: 20
+    - _RockAuto: 1
+    - _RockDetailStrength: 0.7
+    - _RockNormalStrength: 0.8
+    - _RockScale: 8
+    - _RockSlopeEnd: 45
+    - _RockSlopeStart: 32
+    - _ShadeFeather: 0.25
+    - _ShadeStep: 0
+    m_Colors:
+    - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
+    - _GrassColor: {r: 0.528, g: 0.699, b: 1.108, a: 1}
+    - _GrassColor2: {r: 0.887, g: 0.719, b: 0.99799997, a: 1}
+    - _GrassTexMean: {r: 0.5, g: 0.5, b: 0.5, a: 1}
+    - _Ground2Color: {r: 0.2901961, g: 0.27058825, b: 0.20784315, a: 1}
+    - _GroundColor: {r: 0.23137257, g: 0.25490198, b: 0.21568629, a: 1}
+    - _L1Tint: {r: 0.8223038, g: 0.88945466, b: 1.035642, a: 1}
+    - _L1Tint2: {r: 0.7648629, g: 0.82761705, b: 0.9630893, a: 1}
+    - _Layer3Color: {r: 0.25882354, g: 0.24509805, b: 0.18235296, a: 1}
+    - _RockColor: {r: 0.36862746, g: 0.36078432, b: 0.32156864, a: 1}
+    - _ShadeColor: {r: 0.62, g: 0.66, b: 0.78, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1

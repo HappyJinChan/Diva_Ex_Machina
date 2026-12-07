@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 57ad4aa8438415548b7e45a8419e1c3a, type: 3}
+  m_Name: Biome_Swamp
+  m_EditorClassIdentifier: Assembly-CSharp::DivaExMachina.City10.City10Biome
+  zenith: {r: 0.47843137, g: 0.54901963, b: 0.5882353, a: 1}
+  horizon: {r: 0.52156866, g: 0.5411765, b: 0.45490196, a: 1}
+  groundMain: {r: 0.23137257, g: 0.25490198, b: 0.21568629, a: 1}
+  groundSecond: {r: 0.2901961, g: 0.27058825, b: 0.20784315, a: 1}
+  rock: {r: 0.36862746, g: 0.36078432, b: 0.32156864, a: 1}
+  vegetation: {r: 0.41568628, g: 0.40392157, b: 0.2627451, a: 1}
+  wallMain: {r: 0.46666667, g: 0.47843137, b: 0.43529412, a: 1}
+  wallSecond: {r: 0.35686275, g: 0.36862746, b: 0.33333334, a: 1}
+  dark: {r: 0.19607843, g: 0.20392157, b: 0.18039216, a: 1}
+  roof: {r: 0.29803923, g: 0.30588236, b: 0.27450982, a: 1}
+  floor: {r: 0.45882353, g: 0.44705883, b: 0.41568628, a: 1}
+  steel: {r: 0.3019608, g: 0.32941177, b: 0.3137255, a: 1}
+  rail: {r: 0.78039217, g: 0.627451, b: 0.22745098, a: 1}
+  door: {r: 0.7529412, g: 0.4, b: 0.18431373, a: 1}
+  surfaces: {fileID: 11400000, guid: 6bb7d2cc2ed51f844ac82148eedf6e35, type: 2}
+  grime: {r: 0.22745098, g: 0.21960784, b: 0.15686275, a: 1}
+  accent: {r: 0.6431373, g: 0.3254902, b: 0.18431373, a: 1}
+  grimeHeight: 10
+  grimeStrength: 0.75
+  shadeColor: {r: 0.62, g: 0.66, b: 0.78, a: 1}
+  shadeStep: 0
+  shadeFeather: 0.25
+  litFalloff: 0.8
+  dirtAmount: 0.35
+  dirtStrength: 0.5
+  dirtScale: 20
+  noiseScale: 120
+  noiseStrength: 0.12

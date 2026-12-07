@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 57ad4aa8438415548b7e45a8419e1c3a, type: 3}
+  m_Name: Biome_Sakura
+  m_EditorClassIdentifier: Assembly-CSharp::DivaExMachina.City10.City10Biome
+  zenith: {r: 0.5568628, g: 0.64705884, b: 0.7764706, a: 1}
+  horizon: {r: 0.8784314, g: 0.8235294, b: 0.8235294, a: 1}
+  groundMain: {r: 0.7019608, g: 0.61960787, b: 0.6117647, a: 1}
+  groundSecond: {r: 0.4627451, g: 0.5019608, b: 0.3529412, a: 1}
+  rock: {r: 0.5921569, g: 0.5647059, b: 0.5529412, a: 1}
+  vegetation: {r: 0.84705883, g: 0.7019608, b: 0.7372549, a: 1}
+  wallMain: {r: 0.63529414, g: 0.6156863, b: 0.6117647, a: 1}
+  wallSecond: {r: 0.52156866, g: 0.5019608, b: 0.49803922, a: 1}
+  dark: {r: 0.23921569, g: 0.22352941, b: 0.23137255, a: 1}
+  roof: {r: 0.40784314, g: 0.38431373, b: 0.39215687, a: 1}
+  floor: {r: 0.67058825, g: 0.6431373, b: 0.627451, a: 1}
+  steel: {r: 0.3529412, g: 0.34901962, b: 0.3764706, a: 1}
+  rail: {r: 0.78039217, g: 0.627451, b: 0.22745098, a: 1}
+  door: {r: 0.7529412, g: 0.4, b: 0.18431373, a: 1}
+  surfaces: {fileID: 11400000, guid: 6bb7d2cc2ed51f844ac82148eedf6e35, type: 2}
+  grime: {r: 0.42352942, g: 0.3529412, b: 0.34509805, a: 1}
+  accent: {r: 0.5411765, g: 0.25882354, b: 0.28235295, a: 1}
+  grimeHeight: 8
+  grimeStrength: 0.6
+  noiseScale: 120
+  noiseStrength: 0.12

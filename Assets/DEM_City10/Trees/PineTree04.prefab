@@ -1,0 +1,83 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &2104748665314427060
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 95124033297735763, guid: 492af20740d5e0f49a43c5d98bc920b0, type: 3}
+      propertyPath: m_FadeMode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 95124033297735763, guid: 492af20740d5e0f49a43c5d98bc920b0, type: 3}
+      propertyPath: m_AnimateCrossFading
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 95124033297735763, guid: 492af20740d5e0f49a43c5d98bc920b0, type: 3}
+      propertyPath: m_LocalReferencePoint.y
+      value: 6.364074
+      objectReference: {fileID: 0}
+    - target: {fileID: 95124033297735763, guid: 492af20740d5e0f49a43c5d98bc920b0, type: 3}
+      propertyPath: m_LODs.Array.data[0].fadeTransitionWidth
+      value: 0.25
+      objectReference: {fileID: 0}
+    - target: {fileID: 3932784891243969164, guid: 492af20740d5e0f49a43c5d98bc920b0, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: d954a7789a9759b448ff446ce13cbeb8, type: 2}
+    - target: {fileID: 4073958725546488592, guid: 492af20740d5e0f49a43c5d98bc920b0, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: e27cdc492d4717645a18d8a767561261, type: 2}
+    - target: {fileID: 7201187876938413230, guid: 492af20740d5e0f49a43c5d98bc920b0, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7201187876938413230, guid: 492af20740d5e0f49a43c5d98bc920b0, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7201187876938413230, guid: 492af20740d5e0f49a43c5d98bc920b0, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7201187876938413230, guid: 492af20740d5e0f49a43c5d98bc920b0, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7201187876938413230, guid: 492af20740d5e0f49a43c5d98bc920b0, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7201187876938413230, guid: 492af20740d5e0f49a43c5d98bc920b0, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7201187876938413230, guid: 492af20740d5e0f49a43c5d98bc920b0, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7201187876938413230, guid: 492af20740d5e0f49a43c5d98bc920b0, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7201187876938413230, guid: 492af20740d5e0f49a43c5d98bc920b0, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7201187876938413230, guid: 492af20740d5e0f49a43c5d98bc920b0, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7697714672627119296, guid: 492af20740d5e0f49a43c5d98bc920b0, type: 3}
+      propertyPath: m_Name
+      value: PineTree04
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 492af20740d5e0f49a43c5d98bc920b0, type: 3}

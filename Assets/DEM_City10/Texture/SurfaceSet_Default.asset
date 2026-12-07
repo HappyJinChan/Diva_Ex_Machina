@@ -1,0 +1,94 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d5764215f90ee4843911c29e58629067, type: 3}
+  m_Name: SurfaceSet_Default
+  m_EditorClassIdentifier: Assembly-CSharp::DivaExMachina.City10.City10SurfaceSet
+  wallMain:
+    detail: {fileID: 2800000, guid: c39e88b0833e91d4985fd713cb6815c0, type: 3}
+    normal: {fileID: 2800000, guid: 97d31fdc3dbe15f4fb7ac18c22c66a02, type: 3}
+    scale: 6
+    detailStrength: 0.3
+    normalStrength: 0.5
+    hexCells: 1
+    hexRotation: 0
+  wallSecond:
+    detail: {fileID: 2800000, guid: 7c94e76ee22a79343a675650ec3140d4, type: 3}
+    normal: {fileID: 2800000, guid: 24c2a64ff0e948142a1a766f2f885134, type: 3}
+    scale: 4
+    detailStrength: 1
+    normalStrength: 1
+    hexCells: 1
+    hexRotation: 0
+  dark:
+    detail: {fileID: 2800000, guid: 9101c7fdfc036734fab042f5d59cdf95, type: 3}
+    normal: {fileID: 2800000, guid: b2d02e6366c6b2d4b836ca72aeed9e13, type: 3}
+    scale: 4
+    detailStrength: 0.3
+    normalStrength: 1
+    hexCells: 1
+    hexRotation: 0
+  roof:
+    detail: {fileID: 2800000, guid: 49fe91e5da071084e9f199c0e74bbb50, type: 3}
+    normal: {fileID: 2800000, guid: ed3a71ab66fc892469b8e925c86adfb4, type: 3}
+    scale: 4
+    detailStrength: 1
+    normalStrength: 1
+    hexCells: 1
+    hexRotation: 0
+  floor:
+    detail: {fileID: 2800000, guid: 58ae6050debc9c548b1759067e3ae5e9, type: 3}
+    normal: {fileID: 2800000, guid: 2017910aa861b0a44bf74c4bd15534ad, type: 3}
+    scale: 4
+    detailStrength: 1
+    normalStrength: 1
+    hexCells: 1
+    hexRotation: 0
+  metal:
+    detail: {fileID: 2800000, guid: bad70eab80cd0b847a9514174a5ae143, type: 3}
+    normal: {fileID: 2800000, guid: 0d8bdbb4b2c51f741a98b1765631e811, type: 3}
+    scale: 5
+    detailStrength: 1
+    normalStrength: 1
+    hexCells: 1
+    hexRotation: 0
+  paint:
+    detail: {fileID: 0}
+    normal: {fileID: 0}
+    scale: 4
+    detailStrength: 0.3
+    normalStrength: 1
+    hexCells: 1
+    hexRotation: 0
+  groundMain:
+    detail: {fileID: 2800000, guid: de1d4d9337b622c49baea4b74a181f10, type: 3}
+    normal: {fileID: 2800000, guid: bcbcc203933e25748a4d76f84150d9f5, type: 3}
+    scale: 4
+    detailStrength: 0.6
+    normalStrength: 0.6
+    hexCells: 1
+    hexRotation: 1
+  groundSecond:
+    detail: {fileID: 2800000, guid: bc3f00e44179565438750319b0049a9e, type: 3}
+    normal: {fileID: 2800000, guid: 824ffd51e3821a84aa54d0722fa4b4bf, type: 3}
+    scale: 1
+    detailStrength: 0.6
+    normalStrength: 0.6
+    hexCells: 1
+    hexRotation: 1
+  rockFace:
+    detail: {fileID: 2800000, guid: 9101c7fdfc036734fab042f5d59cdf95, type: 3}
+    normal: {fileID: 2800000, guid: b2d02e6366c6b2d4b836ca72aeed9e13, type: 3}
+    scale: 8
+    detailStrength: 0.7
+    normalStrength: 0.8
+    hexCells: 1
+    hexRotation: 0

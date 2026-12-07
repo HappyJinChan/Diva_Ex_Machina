@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 57ad4aa8438415548b7e45a8419e1c3a, type: 3}
+  m_Name: Biome_Forest
+  m_EditorClassIdentifier: Assembly-CSharp::DivaExMachina.City10.City10Biome
+  zenith: {r: 0.37254903, g: 0.53333336, b: 0.70980394, a: 1}
+  horizon: {r: 0.654902, g: 0.7137255, b: 0.6666667, a: 1}
+  groundMain: {r: 0.36078432, g: 0.41568628, b: 0.26666668, a: 1}
+  groundSecond: {r: 0.36862746, g: 0.3137255, b: 0.2509804, a: 1}
+  rock: {r: 0.52156866, g: 0.50980395, b: 0.45882353, a: 1}
+  vegetation: {r: 0.24313726, g: 0.3137255, b: 0.20392157, a: 1}
+  wallMain: {r: 0.54901963, g: 0.5686275, b: 0.5411765, a: 1}
+  wallSecond: {r: 0.42352942, g: 0.4509804, b: 0.42352942, a: 1}
+  dark: {r: 0.23137255, g: 0.2509804, b: 0.23529412, a: 1}
+  roof: {r: 0.3372549, g: 0.36078432, b: 0.33333334, a: 1}
+  floor: {r: 0.56078434, g: 0.5529412, b: 0.5137255, a: 1}
+  steel: {r: 0.3372549, g: 0.3764706, b: 0.41568628, a: 1}
+  rail: {r: 0.78039217, g: 0.627451, b: 0.22745098, a: 1}
+  door: {r: 0.7529412, g: 0.4, b: 0.18431373, a: 1}
+  surfaces: {fileID: 11400000, guid: 6bb7d2cc2ed51f844ac82148eedf6e35, type: 2}
+  grime: {r: 0.2901961, g: 0.29803923, b: 0.20392157, a: 1}
+  accent: {r: 0.72156864, g: 0.4745098, b: 0.18431373, a: 1}
+  grimeHeight: 8
+  grimeStrength: 0.6
+  noiseScale: 120
+  noiseStrength: 0.12
