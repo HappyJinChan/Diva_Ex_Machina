@@ -12,7 +12,12 @@ public class PlayerAiming : MonoBehaviour
     // 鎖定圈。用 Graphic 而不是 Image：Image 或 LockRingGraphic（程式畫的圓環，粗細不隨大小改變）都能拖進來。
     // 這裡只用到它的 RectTransform（大小 = 鎖定範圍）。
     [SerializeField] private Graphic AimAreaImage;
-    [SerializeField] private Image crosshairImage;
+    // 會移到鎖定目標上的準星。用 Graphic：Image 或 HudCornerFrame（程式畫的角框）都能拖進來。
+    [SerializeField] private Graphic crosshairImage;
+    [Tooltip("鎖定目標時準星的顏色。")]
+    [SerializeField] private Color crosshairLockColor = new Color32(24, 180, 0, 200);
+    [Tooltip("沒鎖定時準星的顏色。")]
+    [SerializeField] private Color crosshairIdleColor = new Color32(53, 53, 53, 152);
 
     [Header("Camera")]
     [SerializeField] private Camera mainCam;
@@ -185,6 +190,7 @@ public class PlayerAiming : MonoBehaviour
 
         if (meshTransform == null) meshTransform = transform;
         if (mainCam == null) mainCam = Camera.main;
+        HordeTargetProxies.TargetHandover += OnTargetHandover;
 
         if (lineOfSightBlockers.value == 0)
             lineOfSightBlockers = LayerMask.GetMask("Default", "Ground", "Mobile Platform", "Defence Fortifications", "Obstacle");
@@ -382,7 +388,7 @@ public class PlayerAiming : MonoBehaviour
         if (mainCam == null || playerOrientation == null || GameManager.Instance == null)
             return false;
 
-        List<GameObject> enemies = GameManager.Instance.GetEnemies();
+        List<GameObject> enemies = GetLockCandidates();
         if (enemies == null || enemies.Count == 0)
             return false;
 
@@ -582,7 +588,7 @@ public class PlayerAiming : MonoBehaviour
         if (mainCam == null || playerOrientation == null || GameManager.Instance == null)
             return false;
 
-        List<GameObject> enemies = GameManager.Instance.GetEnemies();
+        List<GameObject> enemies = GetLockCandidates();
         if (enemies == null || enemies.Count == 0)
             return false;
 
@@ -726,7 +732,7 @@ public class PlayerAiming : MonoBehaviour
     {
         if (UIManager.Instance == null) return;
 
-        UIManager.Instance.distanceText.text = distance.ToString("F2");
+        UIManager.Instance.distanceText.text = distance.ToString("F1");
         UIManager.Instance.distanceText.color = locked ? UIManager.Instance.lockonColor : UIManager.Instance.normalColor;
         UIManager.Instance.distanceText.fontStyle = locked ? FontStyles.Bold : FontStyles.Normal;
     }
@@ -925,7 +931,7 @@ public class PlayerAiming : MonoBehaviour
         Vector3 targetTilt = tilt ? new Vector3(0f, 0f, 45f) : Vector3.zero;
         t.rotation = Quaternion.Euler(Vector3.Lerp(t.rotation.eulerAngles, targetTilt, Time.deltaTime * crosshairTiltLerp));
 
-        crosshairImage.color = tilt ? new Color32(24, 180, 0, 200) : new Color32(53, 53, 53, 152);
+        crosshairImage.color = tilt ? crosshairLockColor : crosshairIdleColor;
 
         // 鎖定中依目標距離縮放；沒鎖定（含圈外夾邊）回到原本大小
         float targetScale = 1f;
@@ -951,7 +957,7 @@ public class PlayerAiming : MonoBehaviour
         RectTransform t = crosshairImage.rectTransform;
         t.rotation = Quaternion.Euler(Vector3.Lerp(t.rotation.eulerAngles, Vector3.zero, Time.deltaTime * resetTiltLerp));
         t.position = Vector2.Lerp(t.position, screenCenter, Time.deltaTime * centerLerpSpeed);
-        crosshairImage.color = new Color32(53, 53, 53, 152);
+        crosshairImage.color = crosshairIdleColor;
         LerpCrosshairScale(t, 1f);
     }
 
@@ -1004,6 +1010,38 @@ public class PlayerAiming : MonoBehaviour
     /// 目前鎖定圈裡的目標（lockOn 中）。沒有鎖定、或目標已失效時回傳 false。
     /// 給要追著目標打的系統用（例如 SupplyManager 的迫擊砲炮擊）。
     /// </summary>
+    /// <summary>正在鎖定（或中鍵自動瞄準）這個目標。</summary>
+    private void OnDestroy() => HordeTargetProxies.TargetHandover -= OnTargetHandover;
+
+    /// <summary>
+    /// 遠距雜兵（ECS 代理）升級成 GameObject：鎖著代理的改鎖新的 GameObject。
+    /// 位置一樣，鏡頭的平滑跟隨不重設，畫面不會跳。
+    /// </summary>
+    private void OnTargetHandover(Transform from, Transform to)
+    {
+        if (from == null || to == null) return;
+        if (_lockedTarget == from)
+        {
+            Rigidbody oldRb = _lockedTargetRb;
+            _lockedTarget = to;
+            _lockedTargetRb = to.GetComponentInParent<Rigidbody>();
+            _lockedTargetRenderer = to.GetComponentInChildren<Renderer>();
+            if (currentTargetRb != null && currentTargetRb == oldRb) currentTargetRb = _lockedTargetRb;
+        }
+        if (_autoAimTarget == from)
+        {
+            _autoAimTarget = to;
+            _autoAimTargetRenderer = to.GetComponentInChildren<Renderer>();
+        }
+    }
+
+    /// <summary>正在鎖定（或中鍵自動瞄準）這個目標。</summary>
+    public bool IsTargeting(Transform target)
+    {
+        if (target == null) return false;
+        return (lockOn && target == _lockedTarget) || (_autoAimActive && target == _autoAimTarget);
+    }
+
     public bool TryGetLockedTarget(out Transform target)
     {
         target = null;
@@ -1025,7 +1063,7 @@ public class PlayerAiming : MonoBehaviour
         if (cam == null || playerOrientation == null || GameManager.Instance == null)
             return null;
 
-        List<GameObject> enemies = GameManager.Instance.GetEnemies();
+        List<GameObject> enemies = GetLockCandidates();
         if (enemies == null || enemies.Count == 0)
             return null;
 
@@ -1104,6 +1142,27 @@ public class PlayerAiming : MonoBehaviour
     }
 
     public void SetLockOnDistance(float newLockOnDistance) => lockOnDistance = newLockOnDistance;
+
+    /// <summary>目前的鎖定距離（PlayerStats 依裝備寫入）。HordeTargetProxies 用它決定玩家周圍哪些 ECS 雜兵要掛代理物件。</summary>
+    public float LockOnDistance => lockOnDistance;
+
+    private readonly List<GameObject> _lockCandidates = new List<GameObject>();
+
+    /// <summary>
+    /// 鎖定 / 輔助瞄準 / 迫擊砲多目標鎖定的候選：GameManager 的敵人 + ECS 雜兵的代理物件（HordeTargetProxies.ActiveTargets）。
+    /// 代理不放進 GameManager.enemies（其他系統也在讀那份），在這裡另外併進來。代理沒有 Renderer，
+    /// 「Renderer 不可見就跳過」的檢查會放行，瞄準點用碰撞體中心。
+    /// </summary>
+    private List<GameObject> GetLockCandidates()
+    {
+        List<GameObject> enemies = GameManager.Instance.GetEnemies();
+        List<GameObject> extra = HordeTargetProxies.ActiveTargets;
+        if (extra.Count == 0) return enemies;
+        _lockCandidates.Clear();
+        if (enemies != null) _lockCandidates.AddRange(enemies);
+        _lockCandidates.AddRange(extra);
+        return _lockCandidates;
+    }
 
     /// <summary>
     /// 近戰對焦。開啟時大幅降低鎖定滯後，讓目標穩定在畫面中央。

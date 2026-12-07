@@ -1,4 +1,4 @@
-Shader "PotaToon/Toon"
+﻿Shader "PotaToon/Toon"
 {
     Properties
     {
@@ -382,6 +382,26 @@ Shader "PotaToon/Toon"
             #define sampler_BaseMap sampler_MainTex
             #include "Packages/com.unity.render-pipelines.universal/Shaders/DepthNormalsPass.hlsl"
 
+            ENDHLSL
+        }
+
+        // [DEM] 2026-11-22 加的：Motion Vectors（URP 動態模糊、TAA 需要）。原版 PotaToon 沒有這個 pass。
+        // 寫法照 URP Lit：材質常數沿用 PotaToonInput.hlsl 的 UnityPerMaterial，SRP Batcher 不受影響。
+        Pass
+        {
+            Name "MotionVectors"
+            Tags { "LightMode" = "MotionVectors" }
+            ColorMask RG
+            Cull[_Cull]
+
+            HLSLPROGRAM
+            #pragma shader_feature_local _ALPHATEST_ON
+            #pragma multi_compile _ LOD_FADE_CROSSFADE
+
+            #include "./PotaToonInput.hlsl"
+            #define _BaseMap _MainTex
+            #define sampler_BaseMap sampler_MainTex
+            #include_with_pragmas "Packages/com.unity.render-pipelines.universal/ShaderLibrary/ObjectMotionVectors.hlsl"
             ENDHLSL
         }
 

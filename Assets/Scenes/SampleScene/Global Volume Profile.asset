@@ -28,6 +28,28 @@ MonoBehaviour:
   rounded:
     m_OverrideState: 0
     m_Value: 0
+--- !u!114 &-6650998465366510640
+MonoBehaviour:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5485954d14dfb9a4c8ead8edb0ded5b1, type: 3}
+  m_Name: LiftGammaGain
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.LiftGammaGain
+  active: 1
+  lift:
+    m_OverrideState: 1
+    m_Value: {x: 1, y: 1, z: 1, w: -0.015444015}
+  gamma:
+    m_OverrideState: 0
+    m_Value: {x: 1, y: 1, z: 1, w: 0}
+  gain:
+    m_OverrideState: 0
+    m_Value: {x: 1, y: 1, z: 1, w: 0}
 --- !u!114 &-2430675276273878366
 MonoBehaviour:
   m_ObjectHideFlags: 3
@@ -43,10 +65,10 @@ MonoBehaviour:
   active: 1
   postExposure:
     m_OverrideState: 1
-    m_Value: 0.3
+    m_Value: -0.5
   contrast:
     m_OverrideState: 1
-    m_Value: 30
+    m_Value: 20
   colorFilter:
     m_OverrideState: 1
     m_Value: {r: 0.9764706, g: 1, b: 0.9797447, a: 1}
@@ -55,7 +77,7 @@ MonoBehaviour:
     m_Value: 0
   saturation:
     m_OverrideState: 1
-    m_Value: 5
+    m_Value: 10
 --- !u!114 &-1270839830156419233
 MonoBehaviour:
   m_ObjectHideFlags: 3
@@ -104,6 +126,7 @@ MonoBehaviour:
   - {fileID: -1270839830156419233}
   - {fileID: 4212680616120490313}
   - {fileID: 1044266303367472247}
+  - {fileID: -6650998465366510640}
 --- !u!114 &1044266303367472247
 MonoBehaviour:
   m_ObjectHideFlags: 3
@@ -119,7 +142,7 @@ MonoBehaviour:
   active: 1
   mode:
     m_OverrideState: 1
-    m_Value: 2
+    m_Value: 1
   neutralHDRRangeReductionMode:
     m_OverrideState: 0
     m_Value: 2

@@ -6,12 +6,15 @@ using UnityEngine.UI;
 /// 戰艦 HUD（Ship UI）：核心血量條 + 支援炮擊冷卻。掛在 Ship UI 物件上。
 ///
 /// 核心：Core 留空 → CoreStats.Instance，再沒有就從 LandshipNavigation.Instance.core 找。
-///   Core Health Bar（Slider，跟玩家的 AP Bar 同一種）和 Core Health Fill（Image，Filled）二選一或都填。
+///   Core Health Bar（Slider，跟玩家的 AP Bar 同一種）、Core Health Fill（Image，Filled）、
+///   Core Health Arc（HudArcGraphic，小地圖旁的弧線）選一個或都填。
 /// 冷卻：Supply Manager 留空 → SupplyManager.Instance。
 ///   Cooldown Text 顯示剩餘秒數（無條件進位，30 → 1），冷卻結束顯示 Ready Label。
 ///   Cooldown Fill（Image，Type = Filled、Radial 360）可選：1 = 可以用，冷卻剛開始時是 0。
 ///
 /// 換裝射出冷卻：跟炮擊冷卻同一套顯示方式（文字、Filled 進度、圖示變色）；瞄準中顯示 Gear Busy Label。
+///   Gear Cooldown Bar（HudBarGraphic）可選，進度同 Gear Cooldown Fill。秒數用 Gear Cooldown Format（可放 rich text）。
+///   文字和量條的顏色：冷卻中 / 瞄準中 = Gear Cooling Color，可以用 = Gear Ready Color。
 /// 核心圖示（可選）：依血量比例沿 Core Icon Gradient 變色（綠 → 黃 → 橘 → 紅），顏色會慢慢追上。
 ///
 /// 每幀讀數值；文字只在顯示的數字變了才重寫，不會每幀產生字串。
@@ -22,6 +25,8 @@ public class ShipHud : MonoBehaviour
     [SerializeField] private CoreStats core;
     [SerializeField] private Slider coreHealthBar;
     [SerializeField] private Image coreHealthFill;
+    [Tooltip("可留空。小地圖旁的弧線（HudArcGraphic），fillAmount = 血量比例。")]
+    [SerializeField] private HudArcGraphic coreHealthArc;
     [Tooltip("可留空。顯示目前血量（整數）。")]
     [SerializeField] private TMP_Text coreHealthText;
 
@@ -51,6 +56,14 @@ public class ShipHud : MonoBehaviour
     [SerializeField] private TMP_Text gearCooldownText;
     [Tooltip("可留空。Image Type 要設成 Filled。")]
     [SerializeField] private Image gearCooldownFill;
+    [Tooltip("可留空。細量條（HudBarGraphic），fillAmount 同 Gear Cooldown Fill。")]
+    [SerializeField] private HudBarGraphic gearCooldownBar;
+    [Tooltip("{0} = 剩餘秒數。可放 rich text。")]
+    [SerializeField] private string gearCooldownFormat = "{0}s";
+    [Tooltip("冷卻中 / 瞄準中，Gear 文字和量條的顏色。")]
+    [SerializeField] private Color gearCoolingColor = new Color32(0xFF, 0xB5, 0x47, 0xFF);
+    [Tooltip("可以用時，Gear 文字和量條的顏色。")]
+    [SerializeField] private Color gearReadyColor = new Color32(0x5F, 0xE3, 0xFF, 0xFF);
     [Tooltip("可留空。冷卻中 / 可用時，換裝圖示（或任何 Graphic）的顏色。")]
     [SerializeField] private Graphic gearCooldownIcon;
     [SerializeField] private Color gearIconCoolingColor = new Color(1f, 1f, 1f, 0.35f);
@@ -101,8 +114,14 @@ public class ShipHud : MonoBehaviour
         bool ready = remaining <= 0f;
         bool busy = ready && supportTurret.IsBusy;   // 還在瞄準（冷卻從射出才開始）
 
-        if (gearCooldownFill != null)
-            gearCooldownFill.fillAmount = busy ? 0f : duration > 0f ? 1f - remaining / duration : 1f;
+        float gearFill = busy ? 0f : duration > 0f ? 1f - remaining / duration : 1f;
+        bool gearReady = ready && !busy;
+        if (gearCooldownFill != null) gearCooldownFill.fillAmount = gearFill;
+        if (gearCooldownBar != null)
+        {
+            gearCooldownBar.fillAmount = gearFill;
+            gearCooldownBar.color = gearReady ? gearReadyColor : gearCoolingColor;
+        }
 
         if (gearCooldownIcon != null)
             gearCooldownIcon.color = ready && !busy ? gearIconReadyColor : gearIconCoolingColor;
@@ -113,7 +132,8 @@ public class ShipHud : MonoBehaviour
             if (secs != _shownGearSeconds)
             {
                 _shownGearSeconds = secs;
-                gearCooldownText.text = busy ? gearBusyLabel : ready ? readyLabel : string.Format(cooldownFormat, secs);
+                gearCooldownText.text = busy ? gearBusyLabel : ready ? readyLabel : string.Format(gearCooldownFormat, secs);
+                gearCooldownText.color = gearReady ? gearReadyColor : gearCoolingColor;
             }
         }
     }
@@ -135,6 +155,7 @@ public class ShipHud : MonoBehaviour
             coreHealthBar.value = core.Health;
         }
         if (coreHealthFill != null) coreHealthFill.fillAmount = core.HealthNormalized;
+        if (coreHealthArc != null) coreHealthArc.fillAmount = core.HealthNormalized;
 
         if (coreIcon != null && coreIconGradient != null)
         {

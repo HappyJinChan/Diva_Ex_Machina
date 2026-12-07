@@ -1,0 +1,91 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Direwolf_Horde_DEM_Direwolf
+  m_Shader: {fileID: 4800000, guid: 83b6624c51b0b9f4baafe429f3a8357c, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords:
+  - _HORDE_SKINNING
+  m_InvalidKeywords:
+  - _USEVERTEXMASKS_ON
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _BaseMap:
+        m_Texture: {fileID: 2800000, guid: d69ceec3b7df1334db1fcf715f246ae7, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _DetailMask:
+        m_Texture: {fileID: 2800000, guid: d78882503bb4ada4baf3e4cc2f1001f5, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _DetailNormal:
+        m_Texture: {fileID: 2800000, guid: 7b75df7695bfcbe4e809bce453bb0f28, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _EmissionMap:
+        m_Texture: {fileID: 2800000, guid: 0775a48c674cebd48baeddfaf041bf91, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _HordeBoneTex:
+        m_Texture: {fileID: 2800000, guid: e434fb78387efef41b5843f887e8ea71, type: 2}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _AODirect: 0.7
+    - _AOStrength: 0.5
+    - _BevelWidth: 0.015
+    - _CavityDarken: 0.6
+    - _DetailBlend: 4
+    - _DetailDebug: 0
+    - _DetailNormalStrength: 1
+    - _DetailRoughness: 0.1
+    - _DetailScratch: 0.178
+    - _DetailTile: 1.5
+    - _EdgeMinPixels: 3
+    - _EdgeSmoothness: 0.85
+    - _EdgeWear: 0.2
+    - _HordeDissolveScale: 6
+    - _HordeDissolveWidth: 0.08
+    - _HordeSkinLite: 0
+    - _HordeSkinning: 1
+    - _MaxBrightness: 3
+    - _Metallic: 0.5
+    - _ReflFallback: 0.5
+    - _RimPower: 4
+    - _RimStrength: 0.15
+    - _ScratchMetal: 1
+    - _ShadowFill: 0.5
+    - _SmoothVariation: 0.15
+    - _Smoothness: 0.5
+    - _SpecAAThreshold: 0.4
+    - _SpecAAVariance: 1
+    - _UseVertexMasks: 1
+    - _VariationScale: 60
+    m_Colors:
+    - _BaseColor: {r: 0.85, g: 0.85, b: 0.85, a: 1}
+    - _EdgeColor: {r: 0.54999995, g: 0.56, b: 0.58, a: 1}
+    - _EmissionColor: {r: 3.9999995, g: 0.5890249, b: 0, a: 1}
+    - _HordeAnimA: {r: 0, g: 0, b: 0, a: 1}
+    - _HordeAnimB: {r: 0, g: 0, b: 0, a: 0}
+    - _HordeDissolveColor: {r: 4, g: 0.6, b: 0.1, a: 1}
+    - _RimColor: {r: 0.62, g: 0.74, b: 1, a: 1}
+    - _ScratchColor: {r: 0.31999996, g: 0.31999996, b: 0.32999998, a: 1}
+    - _ShadeColor: {r: 0.62, g: 0.66, b: 0.78, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1

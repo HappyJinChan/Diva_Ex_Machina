@@ -1,0 +1,39 @@
+{
+    "items": [
+        {
+            "armorGuid": "6c5d7980b8e18864691fcb7671551333",
+            "smrPath": "GlobalObjectId_V1-1-a35fcd7c2f1882544bb50be3d70f184d-5876969628934891584-0",
+            "templateGuid": "5d5f84e82f580fd46b070a0e673bf1fd"
+        },
+        {
+            "armorGuid": "ee3025411e49e034880f6e37c7530451",
+            "smrPath": "GlobalObjectId_V1-1-17e5ed8abab316244bb23b6212ec04fd-3350046120491577610-0",
+            "templateGuid": "5d5f84e82f580fd46b070a0e673bf1fd"
+        },
+        {
+            "armorGuid": "c10a4cca8935c1a43ae5004efa22d457",
+            "smrPath": "GlobalObjectId_V1-1-eacd9fbdf0732bc42abd9fc77f41d235-2120994120809011884-0",
+            "templateGuid": "5d5f84e82f580fd46b070a0e673bf1fd"
+        },
+        {
+            "armorGuid": "ce4d70027fc4e6c4a81751e2e09e0a02",
+            "smrPath": "GlobalObjectId_V1-1-c58ebc8cff2b0b647a5479dc60601e9a-3326239124440856559-0",
+            "templateGuid": "5d5f84e82f580fd46b070a0e673bf1fd"
+        },
+        {
+            "armorGuid": "421e560e64e49a646a7ce41630dfdb15",
+            "smrPath": "GlobalObjectId_V1-1-51a9ba5ce211525499a6f40ddfdc0f7d-6537984270782739639-0",
+            "templateGuid": "5d5f84e82f580fd46b070a0e673bf1fd"
+        },
+        {
+            "armorGuid": "be6b341a14672014abb4ccc16ed3c199",
+            "smrPath": "GlobalObjectId_V1-1-635d76d9a79022942a73bba5dc1bab99-2064071691012524818-0",
+            "templateGuid": "5d5f84e82f580fd46b070a0e673bf1fd"
+        },
+        {
+            "armorGuid": "1ef9ea807ca10fb4ea54ac983db22253",
+            "smrPath": "GlobalObjectId_V1-1-cab473535dc273d4f9196471f26d00d4-4800198369173343896-0",
+            "templateGuid": "5d5f84e82f580fd46b070a0e673bf1fd"
+        }
+    ]
+}

@@ -136,7 +136,11 @@ MonoBehaviour:
   currentState: 3
   meleeManager: {fileID: 7245048476837728688}
   targetPreferences: []
-  targets: []
+  targets:
+  - targetTransform: {fileID: 0}
+    type: 0
+    targetPriority: 0
+    priorityDecreaseMultiplier: 0
   destination: {x: 0, y: 0, z: 0}
   spawnLocation: {x: 0, y: 0, z: 0}
   idleDestinationUpdateRange: {x: 10, y: 15}

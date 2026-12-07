@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 34a4de29201403c4abee6012bfca67b6, type: 3}
+  m_Name: HordeTypeTable
+  m_EditorClassIdentifier: DEM.Horde::DEM.Horde.HordeTypeTable
+  entries:
+  - source: {fileID: 469050339650533956, guid: 69ed32f018e980f4a83724d7c8568156, type: 3}
+    horde: {fileID: 7519758783493257621, guid: 0f1d414a3ada40c46ace2bb929266db2, type: 3}
+  - source: {fileID: 7283447650030811870, guid: acd4ac33f008b0f4b983e07a4e51df91, type: 3}
+    horde: {fileID: 2656027665195274424, guid: 2dc61aac50f34904692a437e3a8fa91a, type: 3}

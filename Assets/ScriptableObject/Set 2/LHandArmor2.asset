@@ -18,8 +18,8 @@ MonoBehaviour:
   icon: {fileID: 21300000, guid: b0d9287b33ee5924399c178b70c2e9b7, type: 3}
   maxStack: 0
   dropPrefab: {fileID: 0}
-  skinnedMeshRenderer: {fileID: 7316957572757289105, guid: ce9a6d20c393f7544a2f515e7f3c723e, type: 3}
-  uts3MaterialTemplate: {fileID: 2100000, guid: 5d5f84e82f580fd46b070a0e673bf1fd, type: 2}
+  skinnedMeshRenderer: {fileID: 7316957572757289105, guid: 31da590cddbd111479bdf24d361aa233, type: 3}
+  uts3MaterialTemplate: {fileID: 2100000, guid: 674e2569dc954464aa1fc25f21bbe7f9, type: 2}
   buffs:
   - attribute: 17
     mode: 0

@@ -33,6 +33,11 @@ public class GameManager : MonoBehaviour
     private readonly Dictionary<Transform, HashSet<ModularEntityBrain>> _attackersByTarget =
         new Dictionary<Transform, HashSet<ModularEntityBrain>>();
 
+    // ECS 雜兵（Horde）持有的名額數，每個目標一個數字。由 HordeSquadDirector 每幀寫入。
+    // 雜兵是 ECS 實體、沒有 ModularEntityBrain，所以不放進上面的集合，只在算額滿時一起加進去：
+    // GameObject 和 ECS 合計不超過 maxAttackersPerTarget。
+    private readonly Dictionary<Transform, int> _externalAttackers = new Dictionary<Transform, int>();
+
     // PruneAttackers 用的暫存，避免每次清理都配置一個新 List
     private readonly List<Transform> _emptyKeyBuffer = new List<Transform>();
 
@@ -152,15 +157,17 @@ public class GameManager : MonoBehaviour
 
         int cap = Mathf.Max(0, maxAttackersPerTarget);
 
+        int external = GetExternalAttackers(target);
+
         // 只在看起來額滿時才清理 —— 每個目標最多就 cap 個，很便宜
-        if (set.Count >= cap)
+        if (set.Count + external >= cap)
         {
             PruneAttackers();
 
             // PruneAttackers 可能把這個目標整組移除（全部持有者都失效了），
             // 所以要重新取一次，不能沿用上面那個可能已經被丟棄的參考。
             set = GetOrCreateSet(target);
-            if (set.Count >= cap) return false;
+            if (set.Count + external >= cap) return false;
         }
 
         set.Add(brain);
@@ -191,13 +198,27 @@ public class GameManager : MonoBehaviour
         PruneAttackers();
     }
 
-    /// <summary>某個目標目前被幾隻敵人鎖定。</summary>
+    /// <summary>某個目標目前被幾隻敵人鎖定（含 ECS 雜兵持有的名額）。</summary>
     public int GetAttackerCount(Transform target)
     {
         if (target == null) return 0;
 
         PruneAttackers();
-        return _attackersByTarget.TryGetValue(target, out HashSet<ModularEntityBrain> set) ? set.Count : 0;
+        int count = _attackersByTarget.TryGetValue(target, out HashSet<ModularEntityBrain> set) ? set.Count : 0;
+        return count + GetExternalAttackers(target);
+    }
+
+    /// <summary>ECS 雜兵（Horde）目前對這個目標持有幾個名額。HordeSquadDirector 每幀寫入。</summary>
+    public void SetExternalAttackers(Transform target, int count)
+    {
+        if (target == null) return;
+        if (count > 0) _externalAttackers[target] = count;
+        else _externalAttackers.Remove(target);
+    }
+
+    public int GetExternalAttackers(Transform target)
+    {
+        return target != null && _externalAttackers.TryGetValue(target, out int n) ? n : 0;
     }
 
     private HashSet<ModularEntityBrain> GetOrCreateSet(Transform target)

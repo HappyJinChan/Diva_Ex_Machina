@@ -37,6 +37,7 @@ MonoBehaviour:
     assemblyNames:
     - Assembly-CSharp
     - Assembly-CSharp-firstpass
+    - DEM.Horde
     - GiantGrey.TileWorldCreator
     - Lofelt.NiceVibrations
     - Lofelt.NiceVibrations.Demo

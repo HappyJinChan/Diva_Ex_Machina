@@ -1,0 +1,52 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0f98914015320454292cc8d4288ed673, type: 3}
+  m_Name: Direwolf_AnimSet
+  m_EditorClassIdentifier: DEM.Horde::DEM.Horde.HordeAnimSet
+  boneTexture: {fileID: 2800000, guid: e434fb78387efef41b5843f887e8ea71, type: 2}
+  boneCount: 25
+  clips:
+  - name: Wolf_Rig|a_Wolf_Deafult
+    startRow: 0
+    frameCount: 30
+    frameRate: 30
+    loop: 1
+  - name: Wolf_Rig|DireWolf_Run
+    startRow: 30
+    frameCount: 15
+    frameRate: 30
+    loop: 1
+  - name: Wolf_Rig_Wolf_Attack
+    startRow: 45
+    frameCount: 28
+    frameRate: 30
+    loop: 1
+  - name: Wolf_Rig|Wolf_Stagger
+    startRow: 73
+    frameCount: 16
+    frameRate: 30
+    loop: 0
+  - name: Wolf_Rig_DireWolf_Attack2
+    startRow: 89
+    frameCount: 25
+    frameRate: 30
+    loop: 0
+  - name: Wolf_Rig|a_DireWolf_Sentry
+    startRow: 114
+    frameCount: 31
+    frameRate: 30
+    loop: 0
+  idleClip: 0
+  runClip: 1
+  attackClip: 2
+  staggerClip: 3
+  runSpeed: 6

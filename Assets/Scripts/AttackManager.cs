@@ -536,8 +536,57 @@ public class AttackManager : MonoBehaviour
             rightShoulderFill, rightShoulderReloading);
     }
 
-    // 換彈 / 冷卻都讓彈藥條閃紅，近戰跟遠程共用同一個視覺語言
-    private static bool IsReloadingForUI(Weapon w)
+    // =========================
+    // HUD 查詢（WeaponPanelHud 用）
+    // =========================
+    public enum WeaponSlot { LeftHand, RightHand, LeftShoulder, RightShoulder }
+
+    public Weapon GetSlotWeapon(WeaponSlot slot)
+    {
+        switch (slot)
+        {
+            case WeaponSlot.LeftHand: return leftHandWeapon;
+            case WeaponSlot.RightHand: return rightHandWeapon;
+            case WeaponSlot.LeftShoulder: return leftShoulderWeapon;
+            default: return rightShoulderWeapon;
+        }
+    }
+
+    /// <summary>
+    /// 槽位裡武器的顯示名稱：有鍛造後的新名稱（newWeaponName）就用它，不然用物品名稱。沒裝武器回傳 null。
+    /// 手部依目前是遠程還是近戰，讀對應的來源（換武器時另一邊的快取會被清成 null）。
+    /// </summary>
+    public string GetSlotDisplayName(WeaponSlot slot)
+    {
+        ItemInstance src;
+        switch (slot)
+        {
+            case WeaponSlot.LeftHand: src = HandSource(leftHandWeapon, _leftRangeWeaponSource, _leftMeleeWeaponSource); break;
+            case WeaponSlot.RightHand: src = HandSource(rightHandWeapon, _rightRangeWeaponSource, _rightMeleeWeaponSource); break;
+            case WeaponSlot.LeftShoulder: src = _leftShoulderWeaponSource; break;
+            default: src = _rightShoulderWeaponSource; break;
+        }
+        if (src == null) return null;
+
+        string custom = null;
+        if (src is RangeWeaponInstance r) custom = r.newWeaponName;
+        else if (src is MeleeWeaponInstance m) custom = m.newWeaponName;
+        else if (src is ShoulderWeaponInstance s) custom = s.newWeaponName;
+        if (!string.IsNullOrEmpty(custom)) return custom;
+
+        return src.item != null ? src.item.itemName : null;
+    }
+
+    private static ItemInstance HandSource(Weapon w, RangeWeaponInstance range, MeleeWeaponInstance melee)
+    {
+        if (w == null) return null;
+        if (w.kind == HandWeaponKind.Range) return range;
+        if (w.kind == HandWeaponKind.Melee) return melee;
+        return null;
+    }
+
+    // 換彈 / 冷卻都讓彈藥條閃紅，近戰跟遠程共用同一個視覺語言（WeaponPanelHud 也用）
+    public static bool IsReloadingForUI(Weapon w)
     {
         if (w == null) return false;
 
@@ -546,7 +595,7 @@ public class AttackManager : MonoBehaviour
             : w.rangeRuntime.reloading;
     }
 
-    private static float CalcAmmoBarFill(Weapon w)
+    public static float CalcAmmoBarFill(Weapon w)
     {
         if (w == null) return 0f;
 

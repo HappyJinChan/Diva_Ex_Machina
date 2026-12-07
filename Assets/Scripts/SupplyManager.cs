@@ -107,6 +107,12 @@ public class SupplyManager : MonoBehaviour
     /// <summary>目前鎖定的目標（左鍵）。</summary>
     public IReadOnlyList<Transform> LockedTargets => _locks;
 
+    /// <summary>目前可用的迫擊砲數量（= 最多能鎖定幾個目標）。HUD 顯示用。</summary>
+    public int MortarCount
+    {
+        get { CollectMortars(_mortars); return _mortars.Count; }
+    }
+
     /// <summary>
     /// 要畫鎖定圈的目標（MortarLockMarkers 用）：鎖定中 → 已鎖定的目標；
     /// includeBarrage 時，鎖定目標的炮擊還沒結束（或砲彈還在空中）→ 這次炮擊還活著的目標。回傳數量。
@@ -304,12 +310,30 @@ public class SupplyManager : MonoBehaviour
         _rightAction = _controls.Player.RightHandAttack;
     }
 
-    private void OnEnable() => _controls?.Player.Enable();
+    private void OnEnable()
+    {
+        _controls?.Player.Enable();
+        HordeTargetProxies.TargetHandover += OnTargetHandover;
+    }
 
     private void OnDisable()
     {
+        HordeTargetProxies.TargetHandover -= OnTargetHandover;
         _controls?.Player.Disable();
         if (Mode != MortarMode.Off) ExitTargeting();
+    }
+
+    /// <summary>遠距雜兵（ECS 代理）升級成 GameObject：鎖定清單、炮擊目標裡的代理換成新的 GameObject。</summary>
+    private void OnTargetHandover(Transform from, Transform to)
+    {
+        if (from == null || to == null) return;
+        for (int i = 0; i < _locks.Count; i++)
+            if (_locks[i] == from) _locks[i] = to;
+        // id 不改：標記 UI 認的是同一個目標
+        for (int i = 0; i < _barrageAims.Count; i++)
+            if (_barrageAims[i].target == from) _barrageAims[i].target = to;
+        for (int i = 0; i < _planAims.Count; i++)
+            if (_planAims[i].target == from) _planAims[i].target = to;
     }
 
     private void OnDestroy()

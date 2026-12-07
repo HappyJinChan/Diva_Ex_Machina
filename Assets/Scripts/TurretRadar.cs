@@ -228,10 +228,13 @@ public class TurretRadar : MonoBehaviour
         _snapFrame = Time.frameCount;
         _snapSource = enemies;
 
+        // ECS 雜兵的代理物件（HordeTargetProxies）也當敵人：不在 GameManager.enemies 裡，另外加進快照
+        List<GameObject> extra = HordeTargetProxies.ActiveTargets;
         int n = enemies.Count;
-        if (_snapGo.Length < n)
+        int total = n + extra.Count;
+        if (_snapGo.Length < total)
         {
-            int size = Mathf.NextPowerOfTwo(n);
+            int size = Mathf.NextPowerOfTwo(total);
             _snapGo = new GameObject[size];
             _snapPos = new Vector3[size];
             _snapId = new int[size];
@@ -242,6 +245,17 @@ public class TurretRadar : MonoBehaviour
         for (int e = 0; e < n; e++)
         {
             var go = enemies[e];
+            if (go == null) continue;
+
+            _snapGo[count] = go;
+            _snapPos[count] = go.transform.position;
+            _snapId[count] = go.GetInstanceID();
+            _snapActive[count] = go.activeInHierarchy;
+            count++;
+        }
+        for (int e = 0; e < extra.Count; e++)
+        {
+            var go = extra[e];
             if (go == null) continue;
 
             _snapGo[count] = go;

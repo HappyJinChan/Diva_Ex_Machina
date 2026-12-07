@@ -1,0 +1,66 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Hound_Horde_Lite_Wolf
+  m_Shader: {fileID: 4800000, guid: 63845f3aa7aef3341b3727209951b750, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords:
+  - _HORDE_SKINNING
+  - _HORDE_SKIN_LITE
+  m_InvalidKeywords:
+  - _USEBASEASSHADE_ON
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _BaseMap:
+        m_Texture: {fileID: 2800000, guid: 8e773314121d5734aa46cc858e16d65c, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _HordeBoneTex:
+        m_Texture: {fileID: 2800000, guid: afda10eb4a9a0a945895e7b4f4b71b4f, type: 2}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MatCapMap:
+        m_Texture: {fileID: 2800000, guid: fb8bf055049cc8b4696e6e9653f4f239, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _BaseFeather: 0.49
+    - _BaseStep: 0.2
+    - _HordeDissolveScale: 6
+    - _HordeDissolveWidth: 0.08
+    - _HordeSkinLite: 1
+    - _HordeSkinning: 1
+    - _MatCap: 1
+    - _MatCapBlur: 2
+    - _RimLight: 1
+    - _RimLightPower: 0.1
+    - _ShadeFeather: 0.0001
+    - _ShadeStep: 0
+    - _UseBaseAsShade: 1
+    m_Colors:
+    - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
+    - _HordeAnimA: {r: 0, g: 0, b: 0, a: 1}
+    - _HordeAnimB: {r: 0, g: 0, b: 0, a: 0}
+    - _HordeDissolveColor: {r: 4, g: 0.6, b: 0.1, a: 1}
+    - _MatCapColor: {r: 0.30460125, g: 0.31008205, b: 0.34905657, a: 1}
+    - _RimLightColor: {r: 0, g: 0.09803919, b: 0.2078431, a: 1}
+    - _Shade2Color: {r: 0, g: 0, b: 0, a: 1}
+    - _ShadeColor: {r: 0.8666667, g: 0.8666667, b: 0.8666667, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1

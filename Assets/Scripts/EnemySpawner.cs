@@ -71,6 +71,13 @@ public class EnemySpawner : MonoBehaviour
              "Core 取自 LandshipNavigation.Instance.core。")]
     [SerializeField] private bool setShipAsTarget = false;
 
+    [Header("Far Horde（遠距 ECS 雜兵）")]
+    [Tooltip("true = 生成點離玩家和船都超過 HordeSquadDirector 的 farRange（預設 150 m）時，對照表（HordeTypeTable）裡有的敵人改生遠距形態（ECS），其他的照舊生 GameObject。場景裡沒有 HordeSquadDirector 時這個開關沒有作用。")]
+    [SerializeField] private bool spawnHordeWhenFar = false;
+
+    [Tooltip("遠距形態幾隻編成一隊。同一隊共用一份目標清單（priority system）。")]
+    [SerializeField, Min(1)] private int hordeSquadSize = 10;
+
     // 規格指定的固定值。要能在 Inspector 調的話跟我說，拉成欄位很快。
     private const float ShipTargetPriority = 30f;
     private const float ShipTargetDecayMultiplier = 0f;
@@ -172,7 +179,8 @@ public class EnemySpawner : MonoBehaviour
                          && (e.stats == null || (e.stats.SpawnSerial == e.serial && !e.stats.IsDead));
             if (!alive) _spawned.RemoveAt(i);
         }
-        return _spawned.Count;
+        int far = spawnHordeWhenFar && HordeSquadDirector.Instance != null ? HordeSquadDirector.Instance.CountAlive(this) : 0;
+        return _spawned.Count + far;
     }
 
     /// <summary>
@@ -234,6 +242,11 @@ public class EnemySpawner : MonoBehaviour
                     spawnPos = new Vector3(hit.position.x, transform.position.y + (hit.position.y - centerNavY), hit.position.z);
             }
 
+            // 遠距形態：離玩家和船都夠遠、而且對照表裡有這種敵人，就交給 HordeSquadDirector 生 ECS 版
+            if (spawnHordeWhenFar && HordeSquadDirector.Instance != null &&
+                HordeSquadDirector.Instance.TrySpawnFar(this, prefab, spawnPos, transform.rotation, hordeSquadSize, setShipAsTarget))
+                continue;
+
             // 物件池取代 Instantiate（場景裡沒有 PrefabPool 時會自動退回 Instantiate）。
             // Spawn 回傳前已經呼叫過敵人各元件的 OnSpawned（重置血量、AI、移動狀態），
             // 所以下面加的目標（船的 Core）不會被清掉。
@@ -248,14 +261,28 @@ public class EnemySpawner : MonoBehaviour
 
             if (setShipAsTarget) AssignShipAsTarget(enemy);
 
-            ModularEntityStats stats = enemy.GetComponent<ModularEntityStats>();
-            _spawned.Add(new SpawnedEntry
-            {
-                go = enemy,
-                stats = stats,
-                serial = stats != null ? stats.SpawnSerial : 0,
-            });
+            Adopt(enemy);
+
+            // 勾了遠距生成：交給 HordeSquadDirector 追蹤，走遠了降級回遠距形態
+            if (spawnHordeWhenFar && HordeSquadDirector.Instance != null)
+                HordeSquadDirector.Instance.Track(this, prefab, enemy, hordeSquadSize, setShipAsTarget);
         }
+    }
+
+    /// <summary>
+    /// 把一隻敵人算進這個生成器的存活數量。自己生的在 SpawnOnce 裡呼叫；
+    /// 遠距形態升級成 GameObject 時由 HordeSquadDirector 呼叫，上限才算得對。
+    /// </summary>
+    public void Adopt(GameObject enemy)
+    {
+        if (enemy == null) return;
+        ModularEntityStats stats = enemy.GetComponent<ModularEntityStats>();
+        _spawned.Add(new SpawnedEntry
+        {
+            go = enemy,
+            stats = stats,
+            serial = stats != null ? stats.SpawnSerial : 0,
+        });
     }
 
     /// <summary>

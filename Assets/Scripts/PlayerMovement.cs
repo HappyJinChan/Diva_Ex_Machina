@@ -255,6 +255,12 @@ public class PlayerMovement : MonoBehaviour
     [Tooltip("未瞄準時，移動方向與攝影機朝向的夾角在此角度內視為「向前」，繼續看準星；超過（左、右、後退）則改看角色正前方。")]
     [SerializeField, Range(0f, 180f)] private float aimRigForwardAngle = 60f;
     private float _aimRigAimBlend = 1f; // 1 = 看準星，0 = 看正前方
+    [Tooltip("準星方向和角色正前方（水平）的夾角超過這個角度，就不轉腰去追準星，改看角色正前方。\n" +
+             "例如鏡頭轉到角色正面、準星落在角色背後時。180 = 不限制。")]
+    [SerializeField, Range(0f, 180f)] private float aimRigMaxAimAngle = 90f;
+    [Tooltip("上面那個角度的緩衝：超過「角度 + 緩衝」才改看正前方，回到「角度 − 緩衝」以內才再看準星，避免在邊界來回抖。")]
+    [SerializeField, Range(0f, 45f)] private float aimRigAngleHysteresis = 10f;
+    private bool _aimRigBehind;                 // 準星目前是否在角色背後那半圈
 
     [Tooltip("指向方向的平滑速度。越大轉越快：12 約 0.1 秒追上 70% 的角度。0 = 不平滑（直接指過去）。\n" +
              "切換鎖定目標、準星掃過物體邊緣（命中點從近處跳到遠處）、追蹤移動目標時，身體不會瞬間轉過去。")]
@@ -317,10 +323,11 @@ public class PlayerMovement : MonoBehaviour
         }
         // 站在船上時顯示相對船的速度（扣掉船速），不然站著不動也會顯示船速
         float uiSpeed = (playerRigidbody.linearVelocity - GetMobilePlatformVelocity()).magnitude;
-        UIManager.Instance.speedText.text = uiSpeed < 0.0001f ? 0.ToString("F2") : uiSpeed.ToString("F2");
+        UIManager.Instance.speedText.text = uiSpeed < 0.0001f ? 0.ToString("F1") : uiSpeed.ToString("F1");
     }
     public void FixedUpdate()
     {
+        bool wasGrounded = grounded;
         GroundCheck();          // 同一條射線同時更新 grounded 和 ShipPassenger
         SyncMobilePlatform();   // 讀剛更新的船上狀態
         CarryWithPlatformRotation(Time.fixedDeltaTime);
@@ -350,7 +357,68 @@ public class PlayerMovement : MonoBehaviour
         ApplyMeleeHoverFixed(Time.fixedDeltaTime);
         ApplyMeleeBrakeFixed(Time.fixedDeltaTime);
 
+        ApplyGroundSnapFixed(wasGrounded);
         ApplySteepSlopeLimit(Time.fixedDeltaTime);   // 所有速度寫入之後最後執行
+    }
+
+    // ── 貼地（2026-11-30）────────────────────────────────────────────────
+    //
+    // 地面有起伏之後：水平速度每步被直接設成跑步速度，上坡時碰撞把角色往上推，
+    // 衝過坡頂時那股往上的速度還在，角色就被拋起來。
+    // 做法照 Catlike Coding「Movement / Surface Contact」的 snap to ground：
+    //   · 在地上，或上一步還在地上、這一步剛離地但腳下 groundSnapDistance 內有地面 →
+    //     把速度裡「離開地面」的分量（沿地面法線往外）扣掉，速度大小不變，角色順著坡面走。
+    //   · 只扣往外的分量，不會把角色往地裡壓；站在坡上不動時不受影響。
+    // 跳躍後 groundSnapJumpGrace 秒內、飛行、Dash、突擊推進、近戰突進 / 錨定 / 滯空 / 煞車、在船上時都不處理。
+    [Header("Ground Snap")]
+    [Tooltip("在地上跑時速度順著坡面走，跑過坡頂時把角色按回地面（不然跑過凸起會被拋起來）。")]
+    [SerializeField] private bool snapToGround = true;
+    [Tooltip("剛離地時，腳下多遠內有地面就按回去（m）。")]
+    [SerializeField, Min(0f)] private float groundSnapDistance = 1f;
+    [Tooltip("速度超過這個值（m/s）就不貼地。")]
+    [SerializeField, Min(0f)] private float groundSnapMaxSpeed = 40f;
+    [Tooltip("起跳後幾秒內不貼地。")]
+    [SerializeField, Min(0f)] private float groundSnapJumpGrace = 0.3f;
+    [Tooltip("比這個角度陡的面不算地面、不貼。")]
+    [SerializeField, Range(0f, 89f)] private float groundSnapMaxSlope = 45f;
+
+    private Vector3 _groundNormal = Vector3.up;
+    private float _lastJumpTime = -999f;
+
+    private void ApplyGroundSnapFixed(bool wasGrounded)
+    {
+        if (!snapToGround || playerRigidbody == null || playerRigidbody.isKinematic || groundPoint == null) return;
+        if (_assaultBoosting || _meleeDashing || _meleeHovering || _meleeBraking || _meleeAnchorTarget != null) return;
+        if (Time.time <= dashActiveUntil || Time.time <= flyRequestUntil) return;
+        if (Time.time - _lastJumpTime < groundSnapJumpGrace) return;
+        if (Passenger.isOnShip) return;
+
+        Vector3 v = playerRigidbody.linearVelocity;
+        float speed = v.magnitude;
+        if (speed < 0.01f || speed > groundSnapMaxSpeed) return;
+
+        Vector3 n;
+        if (grounded)
+        {
+            n = _groundNormal;
+        }
+        else
+        {
+            if (!wasGrounded) return;
+            // 腳底位置用 Rigidbody 的物理位置推算（transform 有插值時會落後）
+            Vector3 feet = playerRigidbody.position + (groundPoint.position - playerRigidbody.transform.position);
+            const float lift = 0.2f;
+            if (!Physics.Raycast(feet + Vector3.up * lift, Vector3.down, out RaycastHit hit,
+                                 groundSnapDistance + lift, whatIsGround, QueryTriggerInteraction.Ignore)) return;
+            n = hit.normal;
+        }
+        if (Vector3.Angle(n, Vector3.up) > groundSnapMaxSlope) return;
+
+        float away = Vector3.Dot(v, n);
+        if (away <= 0f) return;
+        Vector3 along = v - n * away;
+        if (along.sqrMagnitude < 0.0001f) return;
+        playerRigidbody.linearVelocity = along.normalized * speed;
     }
 
     // ── 陡坡限制 ─────────────────────────────────────────────────────────
@@ -692,6 +760,7 @@ public class PlayerMovement : MonoBehaviour
         if (grounded && readyToJump)
         {
             readyToJump = false;
+            _lastJumpTime = Time.time;   // 起跳後一小段時間不貼地
             playerRigidbody.linearVelocity = new Vector3(playerRigidbody.linearVelocity.x, 0, playerRigidbody.linearVelocity.z);
             playerRigidbody.AddForce(Vector3.up * convertJumpHeightToForce(PlayerStats.Instance.jumpHeight), ForceMode.Impulse);
             Invoke("ResetJump", jumpCooldown);
@@ -2283,6 +2352,7 @@ public class PlayerMovement : MonoBehaviour
         grounded = hasHit
                    && (whatIsGround.value & (1 << hit.collider.gameObject.layer)) != 0
                    && hit.distance - lift <= castDistance;
+        _groundNormal = grounded ? hit.normal : Vector3.up;   // 貼地用（ApplyGroundSnapFixed）
 
         p.ReportGroundHit(hasHit, hit, origin, distance);
         playerAnimation.SetIsOnGround(grounded);
@@ -2310,11 +2380,6 @@ public class PlayerMovement : MonoBehaviour
 
         if (aimRigTarget == null || characterModel == null) return;
 
-        float goal = aimAtCrosshair ? 1f : 0f;
-        _aimRigAimBlend = aimRigBlendSpeed <= 0f
-            ? goal
-            : Mathf.MoveTowards(_aimRigAimBlend, goal, aimRigBlendSpeed * Time.deltaTime);
-
         // 以脊椎（Multi-Aim Body 控制的骨頭）為原點，沒有的話退回角色模型
         Transform chest = (multiAimBody != null && multiAimBody.data.constrainedObject != null)
             ? multiAimBody.data.constrainedObject
@@ -2335,6 +2400,27 @@ public class PlayerMovement : MonoBehaviour
             Vector3 d = aimingPoint.position - origin;
             if (d.sqrMagnitude > 0.0001f) aimDir = d.normalized;
         }
+
+        // 準星跑到角色背後那半圈（例如鏡頭轉到角色正面）：Multi-Aim 腰只能轉 ±30°、頭 ±5°，
+        // 硬追的話會卡在極限把身體扭歪，所以改看角色正前方。開火、鎖定時身體會先轉向準星，夾角很小，不受影響。
+        if (aimRigMaxAimAngle < 180f)
+        {
+            Vector3 aimFlat = aimDir;
+            aimFlat.y = 0f;
+            if (aimFlat.sqrMagnitude > 0.0001f)
+            {
+                float a = Vector3.Angle(faceDir, aimFlat);
+                if (_aimRigBehind) { if (a < aimRigMaxAimAngle - aimRigAngleHysteresis) _aimRigBehind = false; }
+                else if (a > aimRigMaxAimAngle + aimRigAngleHysteresis) _aimRigBehind = true;
+            }
+        }
+        else _aimRigBehind = false;
+        if (_aimRigBehind) aimAtCrosshair = false;
+
+        float goal = aimAtCrosshair ? 1f : 0f;
+        _aimRigAimBlend = aimRigBlendSpeed <= 0f
+            ? goal
+            : Mathf.MoveTowards(_aimRigAimBlend, goal, aimRigBlendSpeed * Time.deltaTime);
 
         // 內插方向而不是位置：準星可能在 100 公尺外，直接內插位置會繞出奇怪的弧線
         Vector3 dir = Vector3.Slerp(faceDir, aimDir, _aimRigAimBlend);

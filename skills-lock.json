@@ -1,0 +1,19 @@
+{
+  "version": 2,
+  "skills": {
+    "animation-shader": {
+      "source": "Yuki001/game-dev-skills",
+      "commit": "ef297c3b2e04c1000c9a1b9df88bc0296423abfb",
+      "sourceType": "github",
+      "skillPath": "skills/animation-shader/SKILL.md",
+      "computedHash": "0d3337c57ad61c399cb437a0f6988c0f09c922daac3edecdf9ac9607ae12fc0b"
+    },
+    "unity-shaders-rendering": {
+      "source": "JosiahSiegel/claude-plugin-marketplace",
+      "commit": "5a1b1123b9e50aa9a66a61005ca6fe012cc7442d",
+      "sourceType": "github",
+      "skillPath": "plugins/unity-master/skills/unity-shaders-rendering/SKILL.md",
+      "computedHash": "19b2d6c45da7867b377171d2df804e62b3dac4a723dc6d7dae2e3cf320acf807"
+    }
+  }
+}
