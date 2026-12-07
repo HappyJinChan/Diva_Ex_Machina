@@ -1,0 +1,71 @@
+{
+ "size_px": 1080,
+ "map_size_m": 33000,
+ "map_origin_xz": [
+  -16365,
+  -15199
+ ],
+ "note": "圖片上方 = 北（+Z），左 = 西；跟 Terrain2.png 對齊",
+ "regions": {
+  "Lake": [
+   90,
+   170,
+   255
+  ],
+  "Rainforest": [
+   20,
+   120,
+   60
+  ],
+  "Desert": [
+   235,
+   185,
+   110
+  ],
+  "Oasis": [
+   240,
+   235,
+   90
+  ],
+  "Starter forest": [
+   110,
+   210,
+   90
+  ],
+  "Cherry Grove": [
+   255,
+   150,
+   200
+  ],
+  "Swamp": [
+   110,
+   120,
+   70
+  ],
+  "Toxic waste lake": [
+   190,
+   80,
+   230
+  ],
+  "Forever Winter Zone": [
+   230,
+   250,
+   255
+  ],
+  "Peak": [
+   120,
+   140,
+   170
+  ],
+  "Canyon": [
+   200,
+   100,
+   60
+  ],
+  "Central plateau": [
+   60,
+   60,
+   60
+  ]
+ }
+}
